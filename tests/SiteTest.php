@@ -117,12 +117,7 @@ class SiteTest extends TestCase
         //Создаем экземпляр приложения
         $GLOBALS['app'] = new Src\Application(require $_SERVER['DOCUMENT_ROOT'] . '/config/app.php');
 
-        //Глобальная функция для доступа к объекту приложения
-        if (!function_exists('app')) {
-            function app()
-            {
-                return $GLOBALS['app'];
-            }
-        }
+        //Подключаем хелперы приложения
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/core/helpers.php';
     }
 }
