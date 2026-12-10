@@ -1,5 +1,9 @@
 
 <h2>Журнал проходов</h2>
+<form method="get" action="<?= app()->route->getUrl('/events') ?>">
+    <input type="text" name="search" value="<?= $search ?? '' ?>" placeholder="Поиск по фамилии">
+    <button>Найти</button>
+</form>
 <table border="1">
     <tr>
         <th>Дата и время</th>
