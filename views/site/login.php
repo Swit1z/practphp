@@ -1,7 +1,7 @@
 <h2>Авторизация</h2>
 <h3><?= $message ?? ''; ?></h3>
 <?php
-print_r($message);
+print_r($message ?? '');
 ?>
 
 <h3><?= app()->auth->user()->name ?? ''; ?></h3>

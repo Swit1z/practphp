@@ -81,7 +81,7 @@ class Collect
         return $this;
     }
 
-    public function filter(callable $callback = null): Collect
+    public function filter(?callable $callback = null): Collect
     {
         return new self(array_filter($this->array, $callback, ARRAY_FILTER_USE_BOTH));
     }

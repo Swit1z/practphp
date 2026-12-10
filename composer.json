@@ -31,7 +31,8 @@
         "illuminate/events": "8.x-dev",
         "nikic/fast-route": "v1.x-dev",
         "swit1z/collect": "*",
-        "swit1z/uploader": "*"
+        "swit1z/uploader": "*",
+        "phpunit/phpunit": "9.6.29"
     },
     "autoload": {
         "psr-4": {
