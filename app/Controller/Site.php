@@ -12,7 +12,7 @@ class Site
 {
     public function index(Request $request): string
     {
-        $posts = Post::where('id', $request->id)->get();
+        $posts = Post::all();
         return (new View())->render('site.post', ['posts' => $posts]);
     }
 
@@ -33,14 +33,21 @@ class Site
     {
         if ($request->method === 'POST') {
             $data = $request->all();
-            // Хешируем пароль перед созданием записи
-            if (isset($data['password'])) {
-                $data['password'] = md5($data['password']);
+            //Проверяем заполнение обязательных полей
+            if (empty($data['surname']) || empty($data['name']) || empty($data['login']) || empty($data['password'])) {
+                return new View('site.signup', ['message' => 'Заполните все поля']);
             }
+            //Проверяем, что логин не занят
+            if (User::where('login', $data['login'])->first()) {
+                return new View('site.signup', ['message' => 'Пользователь с таким логином уже существует']);
+            }
+            //Роль по умолчанию для зарегистрированных пользователей
+            $data['role'] = 'пользователь';
 
             if (User::create($data)) {
                 return new View('site.signup', ['message' => 'Вы успешно зарегистрированы']);
             }
+            return new View('site.signup', ['message' => 'Не удалось зарегистрировать пользователя']);
         }
         return new View('site.signup');
     }
@@ -64,8 +71,13 @@ class Site
         if ($request->method === 'GET') {
             return new View('site.login');
         }
+        $data = $request->all();
+        //Проверяем заполнение обязательных полей
+        if (empty($data['login']) || empty($data['password'])) {
+            return new View('site.login', ['message' => 'Заполните все поля']);
+        }
         //Если удалось аутентифицировать пользователя, то редирект
-        if (Auth::attempt($request->all())) {
+        if (Auth::attempt($data)) {
             app()->route->redirect('/hello');
         }
         //Если аутентификация не удалась, то сообщение об ошибке
