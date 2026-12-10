@@ -2,18 +2,16 @@
 
 namespace Controller;
 
-use Model\Post;
-use Src\View;
-use Src\Request;
 use Model\User;
 use Src\Auth\Auth;
+use Src\Request;
+use Src\View;
 
 class Site
 {
     public function index(Request $request): string
     {
-        $posts = Post::all();
-        return (new View())->render('site.post', ['posts' => $posts]);
+        return (new View('site.hello', ['message' => 'Добро пожаловать!']))->render();
     }
 
     public function hello(): string
