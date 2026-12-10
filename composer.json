@@ -14,16 +14,6 @@
             "email": "switiz9999@gmail.com"
         }
     ],
-    "repositories": [
-        {
-            "type": "vcs",
-            "url": "https://github.com/Swit1z/collect"
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/Swit1z/uploader"
-        }
-    ],
     "minimum-stability": "dev",
     "require": {
         "php": "8.3",
