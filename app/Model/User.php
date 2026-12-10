@@ -13,13 +13,18 @@ class User extends Model implements IdentityInterface
     protected $primaryKey = 'id_user';
 
     public $timestamps = false;
+    protected $hidden = [
+        'password',
+        'token'
+    ];
     protected $fillable = [
         'name',
         'login',
         'password',
         'surname',
         'middlename',
-        'role'
+        'role',
+        'token'
     ];
 
     protected static function booted()

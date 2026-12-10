@@ -13,7 +13,8 @@ CREATE TABLE users (
     middlename VARCHAR(100) DEFAULT NULL,
     login VARCHAR(50) NOT NULL UNIQUE,
     password VARCHAR(32) NOT NULL,
-    role VARCHAR(50) NOT NULL
+    role VARCHAR(50) NOT NULL,
+    token VARCHAR(32) DEFAULT NULL
 );
 
 CREATE TABLE cards (
