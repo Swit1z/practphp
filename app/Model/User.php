@@ -5,7 +5,6 @@ namespace Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Src\Auth\IdentityInterface;
-use Src\Settings;
 
 
 class User extends Model implements IdentityInterface
@@ -31,16 +30,22 @@ class User extends Model implements IdentityInterface
         });
     }
 
+    //Пропуска пользователя
+    public function cards()
+    {
+        return $this->hasMany(Card::class, 'id_user', 'id_user');
+    }
+
     //Выборка пользователя по первичному ключу
     public function findIdentity(int $id)
     {
-        return self::where('id', $id)->first();
+        return self::where('id_user', $id)->first();
     }
 
     //Возврат первичного ключа
     public function getId(): int
     {
-        return $this->id;
+        return $this->id_user;
     }
 
     //Возврат аутентифицированного пользователя
