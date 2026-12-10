@@ -1,0 +1,24 @@
+{
+ "name": "swit1z/uploader",
+ "description": "Module for uploading files ",
+ "type": "library",
+ "license": "MIT",
+ "authors": [
+   {
+     "name": "swit1z",
+     "email": "switiz9999@gmail.com"
+   }
+ ],
+ "minimum-stability": "dev",
+ "require": {
+   "php": "^7.4 | ^8.0"
+ },
+ "autoload": {
+   "psr-4": {
+     "Uploader\\": "src/"
+   },
+   "files": [
+     "src/helpers.php"
+   ]
+ }
+}
