@@ -5,6 +5,7 @@ namespace Controller;
 use Model\User;
 use Src\Auth\Auth;
 use Src\Request;
+use Src\Validator\Validator;
 use Src\View;
 
 class Site
@@ -30,22 +31,28 @@ class Site
     public function signup(Request $request): string
     {
         if ($request->method === 'POST') {
+            $validator = new Validator($request->all(), [
+                'surname' => ['required'],
+                'name' => ['required'],
+                'login' => ['required', 'login', 'unique:users,login'],
+                'password' => ['required']
+            ], [
+                'required' => 'Поле :field пусто',
+                'login' => 'Поле :field должно содержать только латинские буквы и цифры',
+                'unique' => 'Поле :field должно быть уникально'
+            ]);
+
+            if ($validator->fails()) {
+                return (new View('site.signup', ['message' => json_encode($validator->errors(), JSON_UNESCAPED_UNICODE)]))->render();
+            }
+
             $data = $request->all();
-            //Проверяем заполнение обязательных полей
-            if (empty($data['surname']) || empty($data['name']) || empty($data['login']) || empty($data['password'])) {
-                return (new View('site.signup', ['message' => 'Заполните все поля']))->render();
-            }
-            //Проверяем, что логин не занят
-            if (User::where('login', $data['login'])->first()) {
-                return (new View('site.signup', ['message' => 'Пользователь с таким логином уже существует']))->render();
-            }
             //Роль по умолчанию для зарегистрированных пользователей
             $data['role'] = 'пользователь';
 
             if (User::create($data)) {
-                return (new View('site.signup', ['message' => 'Вы успешно зарегистрированы']))->render();
+                app()->route->redirect('/login');
             }
-            return (new View('site.signup', ['message' => 'Не удалось зарегистрировать пользователя']))->render();
         }
         return (new View('site.signup'))->render();
     }

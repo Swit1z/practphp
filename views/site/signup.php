@@ -1,7 +1,8 @@
 
 <h2>Регистрация нового пользователя</h2>
-<h3><?= $message ?? ''; ?></h3>
+<pre><?= $message ?? ''; ?></pre>
 <form method="post">
+    <input name="csrf_token" type="hidden" value="<?= app()->auth::generateCSRF() ?>"/>
     <label>Фамилия <input type="text" name="surname"></label>
     <label>Имя <input type="text" name="name"></label>
     <label>Отчество <input type="text" name="middlename"></label>

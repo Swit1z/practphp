@@ -1,7 +1,8 @@
 
 <h2><?= isset($card) ? 'Редактирование пропуска' : 'Добавление пропуска' ?></h2>
-<h3><?= $message ?? ''; ?></h3>
-<form method="post">
+<pre><?= $message ?? ''; ?></pre>
+<form method="post" enctype="multipart/form-data">
+    <input name="csrf_token" type="hidden" value="<?= app()->auth::generateCSRF() ?>"/>
     <?php if (isset($card)): ?>
         <input type="hidden" name="id_card" value="<?= $card->id_card ?>">
     <?php endif; ?>
@@ -19,5 +20,9 @@
             <option value="заблокирован" <?= isset($card) && $card->status === 'заблокирован' ? 'selected' : '' ?>>заблокирован</option>
         </select>
     </label>
+    <label>Фото <input type="file" name="photo" accept="image/*"></label>
+    <?php if (isset($card) && $card->photo): ?>
+        <img src="<?= app()->route->getUrl('/uploads/' . $card->photo) ?>" width="120" alt="Фото">
+    <?php endif; ?>
     <button>Сохранить</button>
 </form>

@@ -4,6 +4,7 @@ namespace Controller;
 
 use Model\User;
 use Src\Request;
+use Src\Validator\Validator;
 use Src\View;
 
 class UserController
@@ -12,16 +13,23 @@ class UserController
     public function create(Request $request): string
     {
         if ($request->method === 'POST') {
-            $data = $request->all();
-            //Проверяем заполнение обязательных полей
-            if (empty($data['surname']) || empty($data['name']) || empty($data['login']) || empty($data['password']) || empty($data['role'])) {
-                return (new View('user.create', ['message' => 'Заполните все поля']))->render();
+            $validator = new Validator($request->all(), [
+                'surname' => ['required'],
+                'name' => ['required'],
+                'login' => ['required', 'login', 'unique:users,login'],
+                'password' => ['required'],
+                'role' => ['required']
+            ], [
+                'required' => 'Поле :field пусто',
+                'login' => 'Поле :field должно содержать только латинские буквы и цифры',
+                'unique' => 'Поле :field должно быть уникально'
+            ]);
+
+            if ($validator->fails()) {
+                return (new View('user.create', ['message' => json_encode($validator->errors(), JSON_UNESCAPED_UNICODE)]))->render();
             }
-            //Проверяем, что логин не занят
-            if (User::where('login', $data['login'])->first()) {
-                return (new View('user.create', ['message' => 'Пользователь с таким логином уже существует']))->render();
-            }
-            User::create($data);
+
+            User::create($request->all());
             return (new View('user.create', ['message' => 'Пользователь добавлен']))->render();
         }
         return (new View('user.create'))->render();
