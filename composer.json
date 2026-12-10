@@ -16,12 +16,12 @@
     ],
     "repositories": [
         {
-            "type": "path",
-            "url": "packages/collect"
+            "type": "vcs",
+            "url": "https://github.com/Swit1z/collect"
         },
         {
-            "type": "path",
-            "url": "packages/uploader"
+            "type": "vcs",
+            "url": "https://github.com/Swit1z/uploader"
         }
     ],
     "minimum-stability": "dev",
@@ -30,8 +30,8 @@
         "laravel/database": "dev-master",
         "illuminate/events": "8.x-dev",
         "nikic/fast-route": "v1.x-dev",
-        "swit1z/collect": "*",
-        "swit1z/uploader": "*",
+        "swit1z/collect": "dev-main",
+        "swit1z/uploader": "dev-main",
         "phpunit/phpunit": "9.6.29"
     },
     "autoload": {
