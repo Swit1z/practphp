@@ -1,0 +1,17 @@
+
+<h2>Добавление пользователя</h2>
+<h3><?= $message ?? ''; ?></h3>
+<form method="post">
+    <label>Фамилия <input type="text" name="surname"></label>
+    <label>Имя <input type="text" name="name"></label>
+    <label>Отчество <input type="text" name="middlename"></label>
+    <label>Логин <input type="text" name="login"></label>
+    <label>Пароль <input type="password" name="password"></label>
+    <label>Роль
+        <select name="role">
+            <option value="администратор">администратор</option>
+            <option value="служба безопасности">служба безопасности</option>
+        </select>
+    </label>
+    <button>Добавить</button>
+</form>
