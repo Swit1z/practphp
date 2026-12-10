@@ -7,6 +7,7 @@ use Model\User;
 use Src\Request;
 use Src\Validator\Validator;
 use Src\View;
+use function Uploader\uploader;
 
 class Pass
 {
@@ -108,12 +109,6 @@ class Pass
     //Сохранение фото пропуска
     private function uploadPhoto(array $file): string
     {
-        $dir = __DIR__ . '/../../public/uploads';
-        if (!is_dir($dir)) {
-            mkdir($dir, 0777, true);
-        }
-        $name = uniqid() . '.' . pathinfo($file['name'], PATHINFO_EXTENSION);
-        move_uploaded_file($file['tmp_name'], $dir . '/' . $name);
-        return $name;
+        return uploader(__DIR__ . '/../../public/uploads')->save($file);
     }
 }

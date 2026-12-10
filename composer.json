@@ -14,12 +14,24 @@
             "email": "switiz9999@gmail.com"
         }
     ],
+    "repositories": [
+        {
+            "type": "path",
+            "url": "packages/collect"
+        },
+        {
+            "type": "path",
+            "url": "packages/uploader"
+        }
+    ],
     "minimum-stability": "dev",
     "require": {
         "php": "8.3",
         "laravel/database": "dev-master",
         "illuminate/events": "8.x-dev",
-        "nikic/fast-route": "v1.x-dev"
+        "nikic/fast-route": "v1.x-dev",
+        "swit1z/collect": "*",
+        "swit1z/uploader": "*"
     },
     "autoload": {
         "psr-4": {
