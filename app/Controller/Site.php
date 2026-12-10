@@ -35,21 +35,21 @@ class Site
             $data = $request->all();
             //Проверяем заполнение обязательных полей
             if (empty($data['surname']) || empty($data['name']) || empty($data['login']) || empty($data['password'])) {
-                return new View('site.signup', ['message' => 'Заполните все поля']);
+                return (new View('site.signup', ['message' => 'Заполните все поля']))->render();
             }
             //Проверяем, что логин не занят
             if (User::where('login', $data['login'])->first()) {
-                return new View('site.signup', ['message' => 'Пользователь с таким логином уже существует']);
+                return (new View('site.signup', ['message' => 'Пользователь с таким логином уже существует']))->render();
             }
             //Роль по умолчанию для зарегистрированных пользователей
             $data['role'] = 'пользователь';
 
             if (User::create($data)) {
-                return new View('site.signup', ['message' => 'Вы успешно зарегистрированы']);
+                return (new View('site.signup', ['message' => 'Вы успешно зарегистрированы']))->render();
             }
-            return new View('site.signup', ['message' => 'Не удалось зарегистрировать пользователя']);
+            return (new View('site.signup', ['message' => 'Не удалось зарегистрировать пользователя']))->render();
         }
-        return new View('site.signup');
+        return (new View('site.signup'))->render();
     }
 //    public function login(Request $request): string
 //    {
@@ -69,19 +69,19 @@ class Site
     {
         //Если просто обращение к странице, то отобразить форму
         if ($request->method === 'GET') {
-            return new View('site.login');
+            return (new View('site.login'))->render();
         }
         $data = $request->all();
         //Проверяем заполнение обязательных полей
         if (empty($data['login']) || empty($data['password'])) {
-            return new View('site.login', ['message' => 'Заполните все поля']);
+            return (new View('site.login', ['message' => 'Заполните все поля']))->render();
         }
         //Если удалось аутентифицировать пользователя, то редирект
         if (Auth::attempt($data)) {
             app()->route->redirect('/hello');
         }
         //Если аутентификация не удалась, то сообщение об ошибке
-        return new View('site.login', ['message' => 'Неправильные логин или пароль']);
+        return (new View('site.login', ['message' => 'Неправильные логин или пароль']))->render();
     }
 
     public function logout(): void

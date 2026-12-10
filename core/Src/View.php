@@ -44,6 +44,9 @@ class View
 
     public function render(string $view = '', array $data = []): string
     {
+        //Если параметры не переданы, то используем значения из конструктора
+        $view = $view ?: $this->view;
+        $data = $data ?: $this->data;
         $path = $this->getPathToView($view);
 
         if (file_exists($this->getPathToMain()) && file_exists($path)) {

@@ -8,7 +8,7 @@ print_r($message);
 <?php
 if (!app()->auth::check()):
     ?>
-    <form method="post" action="/hello">
+    <form method="post" action="/login">
         <label>Логин <input type="text" name="login"></label>
         <label>Пароль <input type="password" name="password"></label>
         <button type="submit">
@@ -16,4 +16,3 @@ if (!app()->auth::check()):
         </button>
     </form>
 <?php endif;
-
