@@ -111,13 +111,11 @@ class SiteTest extends TestCase
     {
         //Установка переменной среды
         $_SERVER['DOCUMENT_ROOT'] = dirname(__DIR__);
+        $_SERVER['REQUEST_URI'] = '/';
+        $_SERVER['REQUEST_METHOD'] = 'GET';
 
         //Создаем экземпляр приложения
-        $GLOBALS['app'] = new Src\Application(new Src\Settings([
-            'app' => include $_SERVER['DOCUMENT_ROOT'] . '/config/app.php',
-            'db' => include $_SERVER['DOCUMENT_ROOT'] . '/config/db.php',
-            'path' => include $_SERVER['DOCUMENT_ROOT'] . '/config/path.php',
-        ]));
+        $GLOBALS['app'] = new Src\Application(require $_SERVER['DOCUMENT_ROOT'] . '/config/app.php');
 
         //Глобальная функция для доступа к объекту приложения
         if (!function_exists('app')) {

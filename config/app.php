@@ -8,12 +8,14 @@ return [
     'routeMiddleware' => [
         'auth' => \Middlewares\AuthMiddleware::class,
         'role' => \Middlewares\RoleMiddleware::class,
+        'token' => \Middlewares\TokenMiddleware::class,
     ],
     //Классы глобальных middleware
     'routeAppMiddleware' => [
         'csrf' => \Middlewares\CSRFMiddleware::class,
-        'trim' => \Middlewares\TrimMiddleware::class,
         'specialChars' => \Middlewares\SpecialCharsMiddleware::class,
+        'trim' => \Middlewares\TrimMiddleware::class,
+        'json' => \Middlewares\JSONMiddleware::class,
     ],
     //Классы валидаторов
     'validators' => [
@@ -22,5 +24,12 @@ return [
         'login' => \Validators\LoginValidator::class,
         'file' => \Validators\FileValidator::class,
         'image' => \Validators\ImageValidator::class
-    ]
+    ],
+    //Классы провайдеров
+    'providers' => [
+        'kernel' => \Providers\KernelProvider::class,
+        'route' => \Providers\RouteProvider::class,
+        'db' => \Providers\DBProvider::class,
+        'auth' => \Providers\AuthProvider::class,
+    ],
 ];
