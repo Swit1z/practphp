@@ -5,7 +5,7 @@
     <meta name="viewport"
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Pop it MVC</title>
+    <title>Проходная</title>
 </head>
 <body>
 <header>
@@ -19,6 +19,13 @@
         <?php
         else:
             ?>
+            <?php if (in_array(app()->auth::user()->role, ['администратор', 'служба безопасности'])): ?>
+                <a href="<?= app()->route->getUrl('/cards') ?>">Пропуска</a>
+                <a href="<?= app()->route->getUrl('/events') ?>">Проходы</a>
+            <?php endif; ?>
+            <?php if (app()->auth::user()->role === 'администратор'): ?>
+                <a href="<?= app()->route->getUrl('/users/create') ?>">Добавить пользователя</a>
+            <?php endif; ?>
             <a href="<?= app()->route->getUrl('/logout') ?>">Выход (<?= app()->auth::user()->name ?>)</a>
         <?php
         endif;

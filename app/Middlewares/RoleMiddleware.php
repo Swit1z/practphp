@@ -10,8 +10,9 @@ class RoleMiddleware
 {
     public function handle(Request $request, $role = null)
     {
-        //Если роль пользователя не совпадает с требуемой, то редирект на главную
-        if (!Auth::check() || Auth::user()->role !== $role) {
+        //Проверяем, что роль пользователя входит в список разрешенных
+        $roles = explode(',', $role);
+        if (!Auth::check() || !in_array(Auth::user()->role, $roles)) {
             app()->route->redirect('/hello');
         }
     }
