@@ -1,6 +1,6 @@
-
+﻿
 <h2>Пропуска</h2>
-<form method="get" action="<?= app()->route->getUrl('/cards') ?>">
+<form method="get" action="<?= app()->route->getUrl('/cards') ?>" class="search">
     <input type="text" name="search" value="<?= $search ?? '' ?>" placeholder="Поиск по фамилии">
     <button>Найти</button>
 </form>
@@ -22,7 +22,7 @@
         <tr>
             <td>
                 <?php if ($card->photo): ?>
-                    <img src="<?= app()->route->getUrl('/uploads/' . $card->photo) ?>" width="60" alt="Фото">
+                    <img src="<?= app()->route->getUrl('/public/uploads/' . $card->photo) ?>" width="60" alt="Фото">
                 <?php endif; ?>
             </td>
             <td><?= $card->user->surname ?> <?= $card->user->name ?></td>

@@ -1,6 +1,6 @@
 
 <h2>Журнал проходов</h2>
-<form method="get" action="<?= app()->route->getUrl('/events') ?>">
+<form method="get" action="<?= app()->route->getUrl('/events') ?>" class="search">
     <input type="text" name="search" value="<?= $search ?? '' ?>" placeholder="Поиск по фамилии">
     <button>Найти</button>
 </form>

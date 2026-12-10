@@ -45,7 +45,7 @@ class SiteTest extends TestCase
     {
         return [
             ['GET', ['surname' => '', 'name' => '', 'login' => '', 'password' => ''],
-                '<pre></pre>'
+                '<h2>Регистрация нового пользователя</h2>'
             ],
             ['POST', ['surname' => '', 'name' => '', 'login' => '', 'password' => ''],
                 '<pre>{"surname":["Поле surname пусто"],"name":["Поле name пусто"],"login":["Поле login пусто","Поле login должно содержать только латинские буквы и цифры"],"password":["Поле password пусто"]}</pre>',

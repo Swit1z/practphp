@@ -1,6 +1,8 @@
 
 <h2>Добавление пользователя</h2>
-<h3><?= $message ?? ''; ?></h3>
+<?php if (!empty($message)): ?>
+    <pre><?= $message ?></pre>
+<?php endif; ?>
 <form method="post">
     <input name="csrf_token" type="hidden" value="<?= app()->auth::generateCSRF() ?>"/>
     <label>Фамилия <input type="text" name="surname"></label>
